@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  postgres:
+    build: pg
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d quotes_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
