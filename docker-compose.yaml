@@ -25,6 +25,7 @@ services:
       - DB_USER=user
       - DB_PASSWORD=password
       - DB_NAME=quotes_db
+      - CURRENCY_RATES_CLIENT_URL=https://cdn.jsdelivr.net/npm/@fawazahmed0
     depends_on:
       postgres:
         condition: service_healthy

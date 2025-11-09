@@ -3,14 +3,22 @@ package db
 import "time"
 
 type Quote struct {
-	QuoteName  		string 	  `json:"quote_name"`
-	UpdateId   		string	  `json:"update_id"`
-	QuoteValue      string	  `json:"quote_value"`
-	CreateTimestamp time.Time `json:"create_timestamp"`
+	QuoteName  		string
+	UpdateId   		string
+	QuoteValue      string
+	CreateTimestamp time.Time
 }
 
 type QuoteUpdate struct {
-	UpdateId   		string
+	QuoteName  		 string
+	UpdateId   		 string
+	UpdateType 		 UpdateType
 	IdempotencyToken string
-	CreateTimestamp time.Time
+	CreateTimestamp  time.Time
 }
+
+type UpdateType string
+const (
+	External UpdateType = "EXTERNAL"
+	Internal UpdateType = "INTERNAL"
+)

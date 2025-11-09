@@ -1,0 +1,162 @@
+definitions:
+  handlers.ErrorResponse:
+    properties:
+      message:
+        example: quote not found
+        type: string
+    type: object
+  handlers.GetQuoteByUpdateIdRequest:
+    properties:
+      update_id:
+        example: fc63d277-5af8-4dc7-af2f-39d65234be1e
+        type: string
+    required:
+    - update_id
+    type: object
+  handlers.GetQuoteByUpdateIdResponse:
+    properties:
+      quote_value:
+        example: "3.14159"
+        type: string
+      update_timestamp:
+        example: 2025-11-09T21:41:01.931555
+        type: string
+    type: object
+  handlers.GetQuoteLatestRequest:
+    properties:
+      quote_name:
+        example: EUR/USD
+        type: string
+    required:
+    - quote_name
+    type: object
+  handlers.GetQuoteLatestResponse:
+    properties:
+      quote_value:
+        example: "3.14159"
+        type: string
+      update_timestamp:
+        example: "2025-11-09T21:41:01.931555Z"
+        type: string
+    type: object
+  handlers.UpdateQuoteRequest:
+    properties:
+      quote_name:
+        example: EUR/USD
+        type: string
+    required:
+    - quote_name
+    type: object
+  handlers.UpdateQuoteResponse:
+    properties:
+      update_id:
+        example: fc63d277-5af8-4dc7-af2f-39d65234be1e
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /api/v1/quotes/get/by_update_id:
+    post:
+      consumes:
+      - application/json
+      description: Returns quote by update id
+      parameters:
+      - description: Get quote by update id
+        in: body
+        name: quote
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.GetQuoteByUpdateIdRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.GetQuoteByUpdateIdResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+      summary: Get quote by update id
+      tags:
+      - quotes
+  /api/v1/quotes/get/latest:
+    post:
+      consumes:
+      - application/json
+      description: Returns latest quote
+      parameters:
+      - description: Update quote
+        in: body
+        name: quote
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.GetQuoteLatestRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.GetQuoteLatestResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+      summary: Get latest quote
+      tags:
+      - quotes
+  /api/v1/quotes/update:
+    post:
+      consumes:
+      - application/json
+      description: Do update a quote
+      parameters:
+      - description: Update quote
+        in: body
+        name: quote
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.UpdateQuoteRequest'
+      - description: Idempotency token
+        in: header
+        name: X-Idempotency-Token
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UpdateQuoteResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+      summary: Update a quote
+      tags:
+      - quotes
+swagger: "2.0"

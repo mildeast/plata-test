@@ -1,14 +1,17 @@
 package currencyratesclient
 
-import "plata-test/clients"
+import (
+	"os"
+	"plata-test/clients"
+)
 
 type CurrencyRatesHttpClient struct {
 	httpClient *clients.HTTPClient
 }
 
-func NewCurrencyRatesHttpClient(baseURL string) *CurrencyRatesHttpClient {
+func NewCurrencyRatesHttpClient() *CurrencyRatesHttpClient {
     return &CurrencyRatesHttpClient{
-		httpClient: clients.NewHTTPClient(baseURL),
+		httpClient: clients.NewHTTPClient(os.Getenv("CURRENCY_RATES_CLIENT_URL")),
     }
 }
 

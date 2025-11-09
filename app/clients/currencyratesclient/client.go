@@ -25,13 +25,17 @@ func (client *CurrencyRatesHttpClient) GetQuote(quoteNameFrom string, qutoNameTo
         return nil, fmt.Errorf("GetQuote response parsing is failed: %w", err)
     }
 
-	quotes, ok := data[quoteNameFrom].(map[string]float64)
+	quotes, ok := data[quoteNameFrom].(map[string]any)
 	if !ok {
-		return nil, fmt.Errorf("GetQuote response parsing is failed: %w", err) 
+		return nil, fmt.Errorf("GetQuote response parsing is failed") 
+	}
+	quoteValue, ok := quotes[qutoNameTo].(float64)
+	if !ok {
+		return nil, fmt.Errorf("GetQuote response parsing is failed") 
 	}
 	return &QuoteResponse{
 		QuoteName: tools.FormatCurrencyQuote(quoteNameFrom, qutoNameTo),
-		QuoteValue: fmt.Sprintf("%f", quotes[qutoNameTo]),
+		QuoteValue: fmt.Sprintf("%f", quoteValue),
 	}, nil
 }
 
