@@ -3,7 +3,6 @@ package handlers
 import (
 	"log"
 	"net/http"
-	"plata-test/db"
 	"plata-test/tools"
 
 	"github.com/gin-gonic/gin"
@@ -55,7 +54,7 @@ func (service *QuoteService) UpdateQuote(context *gin.Context) {
 		return
 	}
 
-	updateId, err := service.storage.InsertQuoteUpdate(request.QuoteName, idempotencyToken, db.External)
+	updateId, err := service.storage.InsertQuoteUpdate(request.QuoteName, idempotencyToken)
 
 	if err != nil {
 		log.Println("Error on updating quote: ", err)
