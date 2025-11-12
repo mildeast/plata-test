@@ -2,10 +2,10 @@ FROM golang:1.25.2
 
 WORKDIR /app
 
-COPY go.mod go.sum ./
+COPY src/go.mod src/go.sum ./
 RUN go mod download
 
-COPY . .
+COPY src/. .
 
 RUN go build
 

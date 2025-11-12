@@ -6,8 +6,8 @@ import (
 )
 
 type HTTPClient struct {
-    BaseURL    string
-    Client     *http.Client
+    BaseURL string
+    Client  *http.Client
 }
 
 func NewHTTPClient(baseURL string) *HTTPClient {
