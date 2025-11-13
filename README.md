@@ -10,4 +10,4 @@
 
 Сервис стартует на localhost:8080
 
-Swagger живет на localhost:8080/swagger/index.html
+Swagger на localhost:8080/swagger/index.html
