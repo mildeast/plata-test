@@ -1,2 +1,2 @@
 swaga:
-	swag init -g app/main.go -o app/docs
+	swag init -g app/src/main.go -o app/src/docs
