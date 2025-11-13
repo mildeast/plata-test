@@ -55,6 +55,12 @@ func (storage *QuoteStorage) InsertExternalQuote(quoteName, updateId, quoteValue
 			ON CONFLICT DO NOTHING
 			RETURNING quote_name, update_id
 		),
+		updated_quote_update AS (
+			UPDATE quote_updates
+			SET update_status = 'HANDLED'
+			WHERE update_id = '%s' AND update_status = 'NEW'
+			RETURNING quote_name, update_id
+		),
 		selected_quote AS (
 			SELECT quote_name, update_id
 			FROM quotes
@@ -65,6 +71,7 @@ func (storage *QuoteStorage) InsertExternalQuote(quoteName, updateId, quoteValue
 		SELECT quote_name, update_id FROM selected_quote`,
 		quoteName, updateId, quoteValue,
 		quoteName, quoteValue,
+		updateId,
 		quoteName, updateId, quoteValue,
 	)
 	rows, err := storage.db.Query(query)
@@ -156,7 +163,7 @@ func (storage *QuoteStorage) SelectQuoteUpdatesToUpdate(limit uint) ([]QuoteUpda
 	query := fmt.Sprintf(
 		`SELECT quote_name, update_id, idempotency_token, create_timestamp
 		FROM quote_updates
-		WHERE update_id NOT IN (SELECT update_id FROM quotes)
+		WHERE update_status = 'NEW'
 		LIMIT %d`,
 		limit,
 	)
